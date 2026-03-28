@@ -1,0 +1,76 @@
+{
+  "name": "OlakunleVPN Laravel Coding Standards",
+  "version": "1.0",
+  "description": "Professional Laravel coding standards for building production-grade applications and packages",
+
+  "php_style": {
+    "strict_types": "Always use declare(strict_types=1)",
+    "type_hints": "Use typed properties, parameter types, and return types everywhere. Docblocks only when PHP type system cannot express it.",
+    "return_void": "If a method returns nothing, always add : void",
+    "string_interpolation": "Prefer interpolation over concatenation",
+    "early_returns": "Happy path last. Return early for guards. No else blocks.",
+    "match_over_switch": "Prefer match() over switch",
+    "enums": "PHP 8.1 backed enums over class constants",
+    "constructor_promotion": "PHP 8 constructor property promotion with readonly",
+    "late_static_binding": "Always static::class, static::query(), new static() — never self::",
+    "mass_assignment": "$guarded = [] not $fillable. Guard primary keys in constructor.",
+    "comments": "Minimal. Self-documenting code. Comments explain WHY only.",
+    "no_logging": "Zero logger calls unless absolutely necessary.",
+    "no_final": "No final on classes."
+  },
+
+  "architecture": {
+    "interface_config_factory": "Every swappable component: Interface in Contracts/ + Default impl + Config key + Factory",
+    "trait_composition": "Traits in Concerns/ as user API. Single responsibility. Compose together. boot{TraitName}() for lifecycle.",
+    "config_driven": "Everything configurable: models, tables, columns, feature flags. kebab-case files, snake_case keys. No env() outside config.",
+    "container": "scoped() for per-request state, singleton() for caches, bind() for stateless factories.",
+    "domain_directories": "Actions/, Concerns/, Contracts/, Enums/, Events/, Exceptions/, Factories/, Jobs/, Models/Concerns/, Support/"
+  },
+
+  "naming": {
+    "models": "Singular PascalCase",
+    "controllers": "Plural + Controller, CRUD methods only",
+    "events_before": "Present participle: SavingSettings",
+    "events_after": "Past tense: SettingsSaved",
+    "finders": "findByName(), findById(), findOrCreate()",
+    "assignment": "Verb-first: assignRole(), syncRoles()",
+    "checkers": "has-prefix: hasRole(), hasAnyRole()",
+    "scopes": "Positive + negative pairs: scopeRole() / scopeWithoutRole()",
+    "getters": "get-prefix: getRoleNames()",
+    "cache": "forget-prefix: forgetCachedPermissions()",
+    "actions_resolvers": "Single execute() method",
+    "validation": "Array notation only, never pipe-separated",
+    "routes": "HTTP verb first, camelCase names, kebab-case URLs"
+  },
+
+  "patterns": {
+    "static_factory_exceptions": "Never new Exception('msg'). Named static constructors returning static.",
+    "input_polymorphism": "Accept string|int|array|Model|Collection|BackedEnum, normalize internally.",
+    "fluent_builder": "Setters return static. Terminal method performs action. Macroable.",
+    "pipeline": "Pluggable ordered stages with handle() method.",
+    "observer_side_effects": "File I/O, cache, cleanup in Observers, not Models.",
+    "action_classes": "Single-purpose in Actions/ with execute(). Config-swappable.",
+    "contract_concern_pairs": "Parallel Interface + Trait for every capability."
+  },
+
+  "models": {
+    "guarded_empty": "$guarded = [] with primary key in constructor",
+    "table_from_config": "config('pkg.table_names.x') ?: parent::getTable()",
+    "defaults_in_constructor": "??= for defaults",
+    "custom_collection": "newCollection() for domain collections",
+    "computed_attributes": "Attribute::get() for computed accessors",
+    "relations_from_config": "config('pkg.models.related')",
+    "finder_trio": "findByName(), findById(), findOrCreate()"
+  },
+
+  "testing": {
+    "framework": "Pest PHP exclusively",
+    "naming": "it('can do x') lowercase natural English",
+    "assertions": "expect() fluent API, ->not->, ->toThrow()",
+    "database": "In-memory SQLite, no RefreshDatabase, manual schema",
+    "base": "Orchestra Testbench TestCase",
+    "setup": "beforeEach() in Pest",
+    "performance": "DB::enableQueryLog() for query count assertions",
+    "organization": "Domain-based: Models/, Traits/, Commands/"
+  }
+}
